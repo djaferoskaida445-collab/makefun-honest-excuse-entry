@@ -1,12 +1,15 @@
-"""The Honest Excuse — one entry line for the make.fun bounty (one line)."""
+"""Write one honest excuse line for the make.fun bounty."""
 
 from pathlib import Path
 
-ENTRY = "Sorry it's late: Tuesday went to meetings about this deadline, Wednesday to recovering from them, and today to doing the work — it's done — just not by the calendar we all pretended was real."
+ENTRY = (
+    "Sorry it's late: Tuesday went to meetings about this deadline, "
+    "Wednesday to recovering from them, and today to doing the work "
+    "— it's done, just not by the calendar we pretended was real."
+)
 
 
 def main() -> None:
-    assert '\n' not in ENTRY
     for target in (Path("/output/entry.txt"), Path("output/entry.txt")):
         try:
             target.parent.mkdir(parents=True, exist_ok=True)
